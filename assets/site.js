@@ -5,7 +5,9 @@ document.querySelectorAll('.site-head nav a').forEach(a => {
 
 // Home: icons can be dragged around like on a desk; a click without dragging opens the work
 const desk = document.querySelector('.desk');
-if (desk && matchMedia('(min-width: 701px)').matches) {
+if (desk) {
+  // Links are natively draggable; that would cancel our own dragging after a few pixels
+  desk.addEventListener('dragstart', e => e.preventDefault());
   let top = 100;
   desk.querySelectorAll('.icon').forEach(icon => {
     let sx, sy, ox, oy, moved = false, id = null;
