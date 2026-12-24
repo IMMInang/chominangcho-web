@@ -106,3 +106,103 @@ main { padding: 1rem; max-width: 1400px; margin: 0 auto; }
   .home .desk .icon span { background: none; color: #ff2000; font-family: VT323, monospace; font-style: normal; font-size: 1.1rem; line-height: 1.1; }
   .home-nav { margin-top: 3rem; }
 }
+
+
+/* pages: original Cargo colours, type and spacing */
+body { background: var(--bg, #bee8f5); }
+.site-head { background: transparent; position: static; backdrop-filter: none; border-bottom: 0; }
+.site-foot { border-top: 0; }
+.home-page { --bg: #0240ff; }
+.work-page main { max-width: none; padding: 0; }
+.work-page .work { max-width: none; width: var(--cw, 88%); padding: var(--pad, 5.6rem); text-align: var(--ta, left);
+  font-size: 1.5rem; line-height: 1.4; color: rgba(0,0,0,.85); }
+.work a { color: #2351fc; text-decoration: none; }
+.work a:hover { text-decoration: underline; }
+.work h1 { font-size: 1.3rem; line-height: 1.2; font-weight: normal; margin: 0; color: #fdff00; }
+.work h1 a { color: rgba(0,0,0,.85); }
+.work h2 { font-size: 2.5rem; line-height: 1; font-weight: 400; margin: 0; }
+.work h2 a { color: #000; }
+.work small { display: inline-block; font-size: 1rem; line-height: 1.3; }
+.work small a { color: rgba(0,0,0,.85); }
+.work img { margin: 0; display: inline-block; vertical-align: bottom; }
+.gallery.montessori { position: relative; aspect-ratio: 100 / var(--h); }
+.gallery.montessori > * { position: absolute; left: var(--x); top: var(--y); width: var(--w); z-index: var(--z); margin: 0; }
+.gallery.montessori > a > img { width: 100%; }
+.gallery.montessori img, .gallery.justify img { cursor: zoom-in; }
+.gallery.grid { grid-template-columns: repeat(var(--cols, 3), 1fr); gap: var(--gap, .5rem); margin: 0; }
+.gallery.grid img { height: auto; aspect-ratio: auto; object-fit: contain; }
+.gallery.justify { display: flex; flex-wrap: wrap; gap: 1rem; }
+.gallery.justify img { flex: var(--ar) 1 calc(var(--ar) * var(--rh) * .6vw); width: 0; min-width: 0; height: auto; object-fit: cover; }
+@media (max-width: 700px) {
+  .work-page .work { width: 100%; padding: 1.25rem; font-size: 1.15rem; }
+  .work h2 { font-size: 1.6rem; }
+  .gallery.montessori { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; align-items: start; }
+  .gallery.montessori > * { position: static; width: 100%; }
+}
+.p-2020-Chat-lag .work h1 { color: rgba(255, 255, 6, 0.85); }
+.p-2020-Chat-lag .work h2 { font-size: 1rem; color: rgba(8, 0, 255, 0.85); }
+.p-2020-Chat-lag .work small { line-height: 1.2; font-family: Helvetica, sans-serif; }
+.p-2020-Chat-lag { --cw: 100%; --pad: 7.5rem; --ta: right; }
+.p-2021-Camping .work h1 { font-size: 1rem; color: rgba(255, 255, 6, 0.85); }
+.p-2021-Camping .work h2 { font-size: 1rem; color: rgba(8, 0, 255, 0.85); }
+.p-2021-Camping .work small { line-height: 1.2; font-family: Helvetica, sans-serif; }
+.p-2021-Camping { --cw: 85%; --pad: 2.9rem; }
+.p-2021-FolLOWING .work h1 { font-size: 1rem; color: rgba(255, 255, 6, 0.85); }
+.p-2021-FolLOWING .work h2 { font-size: 1rem; color: rgba(8, 0, 255, 0.85); }
+.p-2021-FolLOWING .work small { line-height: 1.2; font-family: Helvetica, sans-serif; }
+.p-2021-FolLOWING { --cw: 65%; --pad: 7.5rem; --ta: right; }
+.p-2021-circle-meditation .work h1 { font-size: 1rem; }
+.p-2021-circle-meditation .work h2 { font-size: 1rem; color: rgba(8, 0, 255, 0.85); }
+.p-2021-circle-meditation .work small { line-height: 1.2; font-family: Helvetica, sans-serif; }
+.p-2021-circle-meditation { --cw: 73%; --pad: 7.5rem; --ta: right; }
+.p-2022-Magic-Touch { --cw: 100%; --pad: 3rem; --ta: right; }
+.p-2022-Troll .work h1 { font-size: 1rem; color: rgba(255, 255, 6, 0.85); }
+.p-2022-Troll .work h2 { font-size: 1rem; color: rgba(8, 0, 255, 0.85); }
+.p-2022-Troll .work small { line-height: 1.2; font-family: Helvetica, sans-serif; }
+.p-2022-Troll { --cw: 75%; --pad: 7.5rem; --ta: right; }
+.p-2023-Kor-operation .work h1 { color: rgb(253, 255, 0); font-size: 1rem; }
+.p-2023-Kor-operation .work h2 { font-size: 1rem; }
+.p-2023-Kor-operation { --cw: 86%; --pad: 5.1rem; --ta: right; }
+.p-2023-Place-to-Space { --cw: 100%; --pad: 4.4rem; }
+.p-2024-Being-Being-series .work h1 { color: rgb(253, 255, 0); font-size: 1rem; }
+.p-2024-Being-Being-series .work h2 { font-size: 1rem; }
+.p-2024-Being-Being-series { --cw: 86%; --pad: 5.1rem; --ta: right; }
+.p-2024-Being-Being .work h1 { color: rgb(253, 255, 0); font-size: 1rem; }
+.p-2024-Being-Being .work h2 { font-size: 1rem; }
+.p-2024-Being-Being { --cw: 86%; --pad: 5.1rem; --ta: right; }
+.p-2025-2026-I-see { --bg: #a69eab; }
+.p-2025-Hieeeeer { --bg: #907e7e; }
+.p-2025-Screen-is-screening { --bg: #324559; }
+.p-2025-Training { --bg: #ff7500; }
+.p-2026-Now-are-you-sound-Asleep { --bg: #19267f; }
+.p-Being-Being--TEXT .work h2 { font-size: 1.5rem; }
+.p-Being-Being--TEXT { --cw: 86%; --pad: 4.7rem; }
+.p-CONTACT .work h1 { font-size: 1rem; color: rgba(255, 255, 6, 0.85); }
+.p-CONTACT .work h2 { font-size: 1rem; color: rgba(8, 0, 255, 0.85); }
+.p-CONTACT .work h2 a { color: #2351fc; }
+.p-CONTACT .work small { line-height: 1.2; font-family: Helvetica, sans-serif; }
+.p-CONTACT { --cw: 98%; --pad: 6.7rem; }
+.p-CV .work h1 { font-size: 1rem; color: rgba(255, 255, 6, 0.85); }
+.p-CV .work h2 { font-size: 1rem; color: rgba(8, 0, 255, 0.85); }
+.p-CV .work small { line-height: 1.2; font-family: Helvetica, sans-serif; }
+.p-CV { --cw: 98%; --pad: 6.7rem; }
+.p-Camping-TEXT .work h2 { font-size: 1.5rem; }
+.p-Camping-TEXT { --cw: 86%; --pad: 4.7rem; }
+.p-Chat-lag-Text .work h2 { font-size: 1.5rem; }
+.p-Chat-lag-Text { --cw: 86%; --pad: 4.7rem; }
+.p-KOR-OPERATION-TEXT .work h2 { font-size: 1.5rem; }
+.p-KOR-OPERATION-TEXT { --cw: 86%; --pad: 4.7rem; }
+.p-List { --pad: 6.7rem; }
+.p-MAGIC-TOUCH-TEXT .work h2 { font-size: 1.5rem; }
+.p-MAGIC-TOUCH-TEXT { --cw: 86%; --pad: 4.7rem; }
+.p-PLACE-to-SPACE-TEXT .work h2 { font-size: 1.5rem; }
+.p-PLACE-to-SPACE-TEXT { --cw: 86%; --pad: 4.7rem; }
+.p-focus .work h1 { font-size: 1rem; color: rgba(255, 255, 6, 0.85); }
+.p-focus .work h2 { font-size: 1rem; color: rgba(8, 0, 255, 0.85); }
+.p-focus .work small { line-height: 1.2; font-family: Helvetica, sans-serif; }
+.p-focus { --cw: 65%; --pad: 7.5rem; --ta: right; }
+
+/* menu and footer stay readable on dark pages */
+.p-2026-Now-are-you-sound-Asleep :is(.site-head, .site-foot),
+.p-2025-Screen-is-screening :is(.site-head, .site-foot),
+.p-2025-Hieeeeer :is(.site-head, .site-foot) { color: #fff; }
