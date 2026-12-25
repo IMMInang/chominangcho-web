@@ -105,6 +105,7 @@ const PHRASES = [
   ['Full HD Video(4’15”)', '풀 HD 영상(4’15”)'],
   ['plexiglas, steel, hose, water, modular installation', '플렉시글라스, 강철, 호스, 물, 모듈형 설치'],
   ['Installation View', '설치 전경'],
+  ['Multimedia installation, 100 x 103 x 200 cm', '멀티미디어 설치, 100 x 103 x 200 cm', 'Multimedia-Installation, 100 x 103 x 200 cm'],
   ['Interactive Installation, PVC curtain, metal pipes, Acrylic tubes, Concrete, eyelets, steel wire, bolt and nuts, projector, Touchscreen, Computing device, LLaMA language model, emotion words collected from the web, collected document fragments, printer, Tracing paper.', '인터랙티브 설치, PVC 커튼, 금속 파이프, 아크릴 튜브, 콘크리트, 아일릿, 강철 와이어, 볼트와 너트, 프로젝터, 터치스크린, 컴퓨터 장치, LLaMA 언어 모델, 웹에서 수집한 감정 단어, 수집한 문서 조각, 프린터, 트레이싱지.'],
   ['web interface, LLM-generated text, AI-generated video (prompted by personal records),', '웹 인터페이스, LLM 생성 텍스트, AI 생성 영상(개인 기록을 프롬프트로 사용),'],
   ['collected physical stones, fishing line, concrete, plaster, silicon, wall drawing.', '수집한 실제 돌, 낚싯줄, 콘크리트, 석고, 실리콘, 벽 드로잉.'],
