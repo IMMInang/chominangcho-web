@@ -56,12 +56,10 @@ main { padding: 1rem; max-width: 1400px; margin: 0 auto; }
 
 .embed { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #111; color: #fff; display: grid; place-content: center; gap: .5rem; text-align: center; padding: 1rem; margin: 1rem 0; }
 .embed button { font: inherit; font-size: 1.1rem; padding: .6em 1.2em; border: 0; background: #fff; color: #111; cursor: pointer; font-style: italic; }
-.embed small { opacity: .75; font-size: .8rem; }
-.embed { isolation: isolate; }
+.embed { isolation: isolate; container-type: inline-size; }
 .embed .poster { z-index: -1; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; }
-.embed button { justify-self: center; }
+.embed button { justify-self: center; font-size: 5.6cqw; } /* same share of the picture at every width */
 .embed button::after { content: ""; position: absolute; inset: 0; } /* the whole picture is the button */
-.embed small { position: absolute; left: 0; right: 0; bottom: 0; padding: .35em .8em; font-size: 11px; line-height: 1.3; opacity: 1; background: rgba(0,0,0,.6); color: #fff; }
 .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(255,255,255,.96); display: grid; place-items: center; cursor: zoom-out; padding: 1rem; }
@@ -118,7 +116,6 @@ body { background: var(--bg, #bee8f5); }
 .work h2 { font-size: 2.5rem; line-height: 1; font-weight: 400; margin: 0; }
 .work h2 a { color: #000; }
 .work small { display: inline-block; font-size: 1rem; line-height: 1.3; }
-.work .embed small { font-size: 11px; }
 .work small:has(> .embed) { display: block; } /* otherwise it shrinks once the video replaces the button */
 .work small a { color: rgba(0,0,0,.85); }
 .work img { margin: 0; display: inline-block; vertical-align: bottom; }
