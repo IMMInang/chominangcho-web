@@ -133,6 +133,7 @@ body { background: var(--bg, #bee8f5); }
   .gallery.montessori { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; align-items: start; }
   .gallery.montessori > * { position: static; width: 100%; }
   .gallery.montessori > .embed { position: relative; grid-column: 1 / -1; }
+  .gallery.montessori > :only-child { grid-column: 1 / -1; } /* a single picture takes the whole width */
 }
 .p-2020-Chat-lag .work h1 { color: rgba(255, 255, 6, 0.85); }
 .p-2020-Chat-lag .work h2 { font-size: 1rem; color: rgba(8, 0, 255, 0.85); }
