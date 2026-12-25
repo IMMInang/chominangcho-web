@@ -202,12 +202,20 @@ body { background: var(--bg, #bee8f5); }
 .p-2025-Screen-is-screening :is(.site-head, .site-foot),
 .p-2025-Hieeeeer :is(.site-head, .site-foot) { color: #fff; }
 
-/* language buttons (privacy page) */
-.site-head .lang { margin-left: auto; display: flex; gap: .75rem; }
+/* languages: blocks marked data-l show only in the chosen language (English without JavaScript) */
+html:not([data-lang]) [data-l]:not([data-l="en"]),
+html[data-lang="en"] [data-l]:not([data-l="en"]),
+html[data-lang="ko"] [data-l]:not([data-l="ko"]),
+html[data-lang="de"] [data-l]:not([data-l="de"]) { display: none; }
+[data-l="ko"] { word-break: keep-all; }
+.lang { display: flex; gap: .75rem; }
+.site-head .lang { margin-left: auto; }
 .lang button { font: inherit; color: inherit; background: none; border: 0; padding: .3em .1em; cursor: pointer; }
 .lang button:hover { text-decoration: underline; }
 .lang button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
-article[lang="ko"] { word-break: keep-all; }
+.home .lang { position: absolute; z-index: 60; top: 1.2%; right: 2.5%; color: #ef0; font: 16px/1.5 var(--font); }
 @media (max-width: 700px) {
-  .site-head:has(.lang) nav { order: 1; flex-basis: 100%; }
+  .site-head nav { order: 1; flex-basis: 100%; }
+  .home .lang { font-size: 12px; gap: 5px; right: 6px; top: .3%; }
+  .home .lang button { padding: .7em .1em; }
 }

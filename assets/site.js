@@ -61,23 +61,64 @@ document.querySelectorAll('.gallery img').forEach(img => {
   });
 });
 
-// Language buttons: show one version of the text. #en, #ko or #de in the address opens that version
-const langButtons = document.querySelectorAll('.lang button');
-if (langButtons.length) {
-  const show = lang => {
-    document.querySelectorAll('article[data-title]').forEach(a => {
-      a.hidden = a.lang !== lang;
-      if (!a.hidden) document.title = a.dataset.title + ' — Minang Cho';
-    });
-    langButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-    document.documentElement.lang = lang;
-  };
-  const known = [...langButtons].map(b => b.dataset.lang);
-  const fromAddress = () => known.find(l => l === location.hash.slice(1));
-  show(fromAddress() || known.find(l => navigator.language.toLowerCase().startsWith(l)) || 'en');
-  langButtons.forEach(b => b.addEventListener('click', () => {
-    show(b.dataset.lang);
-    history.replaceState(null, '', '#' + b.dataset.lang);
-  }));
-  addEventListener('hashchange', () => { if (fromAddress()) show(fromAddress()); });
-}
+// Languages. Text blocks marked data-l="en|ko|de" are shown by site.css for the chosen language only.
+// The choice travels in the address (#ko), so nothing is stored in the visitor's browser.
+const LANGS = [['en', 'EN'], ['ko', '한글'], ['de', 'DE']];
+const MENU = {
+  '/': ['Index', '메인', 'Index'],
+  '/List/': ['Exhibition archive', '전시 아카이브', 'Ausstellungsarchiv'],
+  '/CV/': ['CV', '약력', 'Vita'],
+  '/CONTACT/': ['Contact', '연락처', 'Kontakt'],
+  '/shop/': ['Shop', '숍', 'Shop'],
+  '/commission/': ['Commission', '작업 의뢰', 'Auftragsarbeiten'],
+  '/letter/': ['Letter', '레터', 'Letter'],
+  '/membership/': ['Membership', '멤버십', 'Mitgliedschaft'],
+  '/datenschutz/': ['Privacy', '개인정보 처리방침', 'Datenschutz'],
+};
+// Short phrases that repeat on the work pages, matched on the whole text
+const PHRASES = [
+  ['Main page', '메인 페이지', 'Startseite'],
+  ['text', '글', 'Text'],
+  ['more series', '시리즈 더 보기', 'Mehr aus der Serie'],
+  ['Installation view', '설치 전경', 'Installationsansicht'],
+];
+const langBar = document.createElement('div');
+langBar.className = 'lang';
+langBar.setAttribute('role', 'group');
+langBar.setAttribute('aria-label', 'Language');
+langBar.innerHTML = LANGS.map(([l, name]) => `<button type="button" data-lang="${l}" lang="${l}">${name}</button>`).join('');
+(document.querySelector('.site-head') || document.querySelector('.home')).append(langBar);
+
+const phraseNodes = [];
+document.querySelectorAll('.work').forEach(work => {
+  const walker = document.createTreeWalker(work, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const t = walker.currentNode.data.trim();
+    const row = PHRASES.find(p => p[0].toLowerCase() === t.toLowerCase());
+    if (row && !walker.currentNode.parentElement.closest('[data-l]')) phraseNodes.push([walker.currentNode, [walker.currentNode.data, row[1], row[2]]]);
+  }
+});
+const fromAddress = () => LANGS.map(l => l[0]).find(l => l === location.hash.slice(1));
+const showLang = lang => {
+  const n = LANGS.findIndex(l => l[0] === lang);
+  document.documentElement.lang = document.documentElement.dataset.lang = lang;
+  langBar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  document.querySelectorAll('.site-head nav a, .site-foot a, .home-nav a').forEach(a => {
+    const row = MENU[a.pathname];
+    if (!row) return;
+    a.dataset.en ??= a.closest('.site-foot') ? row[0] : a.textContent; // keep the English spelling of each menu
+    a.textContent = n ? row[n] : a.dataset.en;
+  });
+  phraseNodes.forEach(([node, row]) => { node.data = row[n]; });
+  const title = document.querySelector(`article[data-title][data-l="${lang}"]`);
+  if (title) document.title = title.dataset.title + ' — Minang Cho';
+  document.querySelectorAll('a[href^="/"]').forEach(a => { a.setAttribute('href', a.getAttribute('href').split('#')[0] + '#' + lang); });
+};
+showLang(fromAddress() || LANGS.map(l => l[0]).find(l => navigator.language.toLowerCase().startsWith(l)) || 'en');
+langBar.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  history.replaceState(null, '', '#' + b.dataset.lang);
+  showLang(b.dataset.lang);
+});
+addEventListener('hashchange', () => { if (fromAddress()) showLang(fromAddress()); });
