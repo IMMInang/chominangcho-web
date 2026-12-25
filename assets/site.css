@@ -66,7 +66,7 @@ main { padding: 1rem; max-width: 1400px; margin: 0 auto; }
 .lightbox img { max-height: 95vh; width: auto; }
 
 /* text pages */
-.text { max-width: 760px; }
+.text { max-width: 760px; margin-inline: auto; }
 .text h1 { font-style: italic; }
 .todo { background: #ff0; }
 .soon { display: inline-block; background: var(--sky); padding: .1em .5em; font-style: italic; }
@@ -212,7 +212,7 @@ body { background: var(--bg, #bee8f5); }
 .cv dd { display: grid; gap: .9rem; min-width: 0; overflow-wrap: anywhere; }
 .cv .cv-in { gap: .6rem 1rem; }
 .cv a { text-decoration: none; }
-.statement { max-width: 44rem; }
+.statement { max-width: 44rem; margin-inline: auto; }
 .statement p { margin: 0 0 1.4em; line-height: 1.6; }
 @media (max-width: 700px) {
   .cv-page { padding: 1.5rem 1.25rem 3rem; }
@@ -222,6 +222,24 @@ body { background: var(--bg, #bee8f5); }
   .cv-edu > dl, .cv-edu > dl .cv-in { grid-template-columns: 1fr; gap: .2rem; }
   .cv-edu > dl > dd, .cv-edu .cv-in dd { margin-bottom: 1rem; }
 }
+
+/* exhibition archive: the CV's year table in one centred column */
+.archive .cv { max-width: 44rem; margin-inline: auto; }
+.archive .cv, .archive .cv > dl { grid-template-rows: none; }
+.archive .cv { grid-template-columns: 1fr; gap: 2.5rem; }
+.archive a { color: inherit; }
+.archive a:hover { text-decoration: underline; }
+.archive .back { max-width: 44rem; margin: 3rem auto 0; text-align: right; }
+.archive .back a { color: #2351fc; }
+
+/* long texts: justified, so both edges line up as in a book */
+.work div[data-l], .work .prose, .statement p, .text p { text-align: justify; hyphens: auto; }
+@media (max-width: 700px) {
+  .archive .cv > header { margin-bottom: 2rem; }
+  :is(.work div, .statement div)[data-l="ko"] { word-break: normal; }
+}
+/* narrow lines: Korean may break inside a word, as in print, to avoid wide gaps */
+.work .prose [data-l="ko"] { word-break: normal; }
 
 /* languages: blocks marked data-l show only in the chosen language (English without JavaScript) */
 html:not([data-lang]) [data-l]:not([data-l="en"]),
