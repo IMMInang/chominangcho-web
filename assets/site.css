@@ -224,12 +224,12 @@ body { background: var(--bg, #bee8f5); }
 }
 
 /* exhibition archive: the CV's year table in one centred column */
-.archive .cv { max-width: 44rem; margin-inline: auto; }
+.archive .cv { max-width: 62rem; margin-inline: auto; }
 .archive .cv, .archive .cv > dl { grid-template-rows: none; }
 .archive .cv { grid-template-columns: 1fr; gap: 2.5rem; }
 .archive a { color: inherit; }
 .archive a:hover { text-decoration: underline; }
-.archive .back { max-width: 44rem; margin: 3rem auto 0; text-align: right; }
+.archive .back { max-width: 62rem; margin: 3rem auto 0; text-align: right; }
 .archive .back a { color: #2351fc; }
 
 /* long texts: justified, so both edges line up as in a book */
