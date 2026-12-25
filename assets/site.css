@@ -208,6 +208,16 @@ html[data-lang="en"] [data-l]:not([data-l="en"]),
 html[data-lang="ko"] [data-l]:not([data-l="ko"]),
 html[data-lang="de"] [data-l]:not([data-l="de"]) { display: none; }
 [data-l="ko"] { word-break: keep-all; }
+
+/* Korean typeface: loaded only when Korean is chosen; other languages keep Helvetica */
+@font-face { font-family: Pretendard; font-weight: 400; src: url(/assets/fonts/Pretendard-Regular.subset.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Pretendard; font-weight: 700; src: url(/assets/fonts/Pretendard-Bold.subset.woff2) format("woff2"); font-display: swap; }
+/* same files, Korean letters only: for menus and captions that mix in English */
+@font-face { font-family: "Pretendard Hangul"; font-weight: 400; src: url(/assets/fonts/Pretendard-Regular.subset.woff2) format("woff2"); font-display: swap; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
+@font-face { font-family: "Pretendard Hangul"; font-weight: 700; src: url(/assets/fonts/Pretendard-Bold.subset.woff2) format("woff2"); font-display: swap; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
+html[data-lang="ko"] { --font: "Pretendard Hangul", "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+html[data-lang="ko"] :is([data-l="ko"], [data-l="ko"] small) { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+.work div[data-l="ko"] { font-size: .875em; } /* long texts: 21px beside 24px English */
 .lang { display: flex; gap: .75rem; }
 .site-head .lang { margin-left: auto; }
 .lang button { font: inherit; color: inherit; background: none; border: 0; padding: .3em .1em; cursor: pointer; }
