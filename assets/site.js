@@ -60,3 +60,24 @@ document.querySelectorAll('.gallery img').forEach(img => {
     document.body.append(lb);
   });
 });
+
+// Language buttons: show one version of the text. #en, #ko or #de in the address opens that version
+const langButtons = document.querySelectorAll('.lang button');
+if (langButtons.length) {
+  const show = lang => {
+    document.querySelectorAll('article[data-title]').forEach(a => {
+      a.hidden = a.lang !== lang;
+      if (!a.hidden) document.title = a.dataset.title + ' — Minang Cho';
+    });
+    langButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    document.documentElement.lang = lang;
+  };
+  const known = [...langButtons].map(b => b.dataset.lang);
+  const fromAddress = () => known.find(l => l === location.hash.slice(1));
+  show(fromAddress() || known.find(l => navigator.language.toLowerCase().startsWith(l)) || 'en');
+  langButtons.forEach(b => b.addEventListener('click', () => {
+    show(b.dataset.lang);
+    history.replaceState(null, '', '#' + b.dataset.lang);
+  }));
+  addEventListener('hashchange', () => { if (fromAddress()) show(fromAddress()); });
+}

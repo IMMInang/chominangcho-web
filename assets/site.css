@@ -201,3 +201,13 @@ body { background: var(--bg, #bee8f5); }
 .p-2026-Now-are-you-sound-Asleep :is(.site-head, .site-foot),
 .p-2025-Screen-is-screening :is(.site-head, .site-foot),
 .p-2025-Hieeeeer :is(.site-head, .site-foot) { color: #fff; }
+
+/* language buttons (privacy page) */
+.site-head .lang { margin-left: auto; display: flex; gap: .75rem; }
+.lang button { font: inherit; color: inherit; background: none; border: 0; padding: .3em .1em; cursor: pointer; }
+.lang button:hover { text-decoration: underline; }
+.lang button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+article[lang="ko"] { word-break: keep-all; }
+@media (max-width: 700px) {
+  .site-head:has(.lang) nav { order: 1; flex-basis: 100%; }
+}
