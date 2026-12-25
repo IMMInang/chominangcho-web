@@ -70,6 +70,7 @@ const MENU = {
   '/CV/': ['CV', '약력', 'Vita'],
   '/CONTACT/': ['Contact', '연락처', 'Kontakt'],
   '/shop/': ['Shop', '숍', 'Shop'],
+  '/statement/': ['Statement', '작가노트', 'Statement'],
   '/commission/': ['Commission', '작업 의뢰', 'Auftragsarbeiten'],
   '/letter/': ['Letter', '레터', 'Letter'],
   '/membership/': ['Membership', '멤버십', 'Mitgliedschaft'],

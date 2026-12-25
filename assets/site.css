@@ -177,10 +177,6 @@ body { background: var(--bg, #bee8f5); }
 .p-CONTACT .work h2 a { color: #2351fc; }
 .p-CONTACT .work small { line-height: 1.2; font-family: Helvetica, sans-serif; }
 .p-CONTACT { --cw: 98%; --pad: 6.7rem; }
-.p-CV .work h1 { font-size: 1rem; color: rgba(255, 255, 6, 0.85); }
-.p-CV .work h2 { font-size: 1rem; color: rgba(8, 0, 255, 0.85); }
-.p-CV .work small { line-height: 1.2; font-family: Helvetica, sans-serif; }
-.p-CV { --cw: 98%; --pad: 6.7rem; }
 .p-Camping-TEXT .work h2 { font-size: 1.5rem; }
 .p-Camping-TEXT { --cw: 86%; --pad: 4.7rem; }
 .p-Chat-lag-Text .work h2 { font-size: 1.5rem; }
@@ -201,6 +197,31 @@ body { background: var(--bg, #bee8f5); }
 .p-2026-Now-are-you-sound-Asleep :is(.site-head, .site-foot),
 .p-2025-Screen-is-screening :is(.site-head, .site-foot),
 .p-2025-Hieeeeer :is(.site-head, .site-foot) { color: #fff; }
+
+/* CV: year on the left, entries on the right; solo and group side by side on wide screens */
+.cv-page { padding: 3rem clamp(1.25rem, 6vw, 6.5rem) 5rem; line-height: 1.35; }
+.cv-page :is(h1, h2, p, dl, dd) { margin: 0; }
+.cv { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem 3rem; }
+.cv > header, .cv-edu { grid-column: 1 / -1; }
+.cv-group { grid-column: 2; grid-row: 3 / span 4; }
+.cv-solo, .cv-proj, .cv-pub, .cv-grant { grid-column: 1; }
+.cv { grid-template-rows: auto auto auto auto auto 1fr; }
+.cv h1 { display: inline-block; margin-bottom: .6rem; padding: .05em .25em; background: #2351fc; color: #fdff00; font-size: 1.3rem; font-weight: 700; }
+.cv h2 { margin-bottom: 1.4rem; color: #0800ff; font-size: 1rem; font-weight: 700; font-style: italic; }
+.cv dl { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.6rem 1rem; }
+.cv dd { display: grid; gap: .9rem; min-width: 0; overflow-wrap: anywhere; }
+.cv .cv-in { gap: .6rem 1rem; }
+.cv a { text-decoration: none; }
+.statement { max-width: 44rem; }
+.statement p { margin: 0 0 1.4em; line-height: 1.6; }
+@media (max-width: 700px) {
+  .cv-page { padding: 1.5rem 1.25rem 3rem; }
+  .cv { display: block; }
+  .cv section { margin-top: 2.5rem; }
+  .cv dl { grid-template-columns: 3.2rem 1fr; }
+  .cv-edu > dl, .cv-edu > dl .cv-in { grid-template-columns: 1fr; gap: .2rem; }
+  .cv-edu > dl > dd, .cv-edu .cv-in dd { margin-bottom: 1rem; }
+}
 
 /* languages: blocks marked data-l show only in the chosen language (English without JavaScript) */
 html:not([data-lang]) [data-l]:not([data-l="en"]),
