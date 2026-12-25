@@ -246,7 +246,7 @@ html:not([data-lang]) [data-l]:not([data-l="en"]),
 html[data-lang="en"] [data-l]:not([data-l="en"]),
 html[data-lang="ko"] [data-l]:not([data-l="ko"]),
 html[data-lang="de"] [data-l]:not([data-l="de"]) { display: none; }
-[data-l="ko"] { word-break: keep-all; }
+[data-l="ko"], html[data-lang="ko"] .work { word-break: keep-all; }
 
 /* Korean typeface: loaded only when Korean is chosen; other languages keep Helvetica */
 @font-face { font-family: Pretendard; font-weight: 400; src: url(/assets/fonts/Pretendard-Regular.subset.woff2) format("woff2"); font-display: swap; }
