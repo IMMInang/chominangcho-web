@@ -121,7 +121,7 @@ const showLang = lang => {
   if (title) document.title = title.dataset.title + ' — Minang Cho';
   document.querySelectorAll('a[href^="/"]').forEach(a => { a.setAttribute('href', a.getAttribute('href').split('#')[0] + '#' + lang); });
 };
-showLang(fromAddress() || LANGS.map(l => l[0]).find(l => navigator.language.toLowerCase().startsWith(l)) || 'en');
+showLang(fromAddress() || 'en');
 langBar.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
