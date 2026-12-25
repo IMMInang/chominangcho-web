@@ -81,6 +81,12 @@ const PHRASES = [
   ['text', '글', 'Text'],
   ['more series', '시리즈 더 보기', 'Mehr aus der Serie'],
   ['Installation view', '설치 전경', 'Installationsansicht'],
+  ['survey documentation', '설문 기록', 'Dokumentation der Umfrage'],
+  ['go to video/sound web page', '영상/사운드 웹페이지로 가기', 'Zur Video-/Sound-Webseite'],
+  ['notes', '노트', 'Notizen'],
+  ['gogo and reset installation', 'gogo and reset 설치 전경', 'gogo and reset, Installation'],
+  ['Kor-operation working process diagram', 'Kor-operation 작업 과정 다이어그램', 'Kor-operation, Diagramm des Arbeitsprozesses'],
+  ['Place to Space Video working process diagram', 'Place to Space 영상 작업 과정 다이어그램', 'Place to Space, Diagramm des Video-Arbeitsprozesses'],
 ];
 const langBar = document.createElement('div');
 langBar.className = 'lang';
