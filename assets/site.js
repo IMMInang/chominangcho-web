@@ -66,7 +66,7 @@ document.querySelectorAll('.gallery img').forEach(img => {
 const LANGS = [['en', 'EN'], ['ko', '한글'], ['de', 'DE']];
 const MENU = {
   '/': ['Index', '메인', 'Index'],
-  '/List/': ['Exhibition archive', '전시 아카이브', 'Ausstellungsarchiv'],
+  '/List/': ['Archive', '전시 아카이브', 'Archiv'],
   '/CV/': ['CV', '약력', 'Vita'],
   '/CONTACT/': ['Contact', '연락처', 'Kontakt'],
   '/shop/': ['Shop', '숍', 'Shop'],

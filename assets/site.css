@@ -279,9 +279,9 @@ html[data-lang="ko"] :is([data-l="ko"], [data-l="ko"] small) { font-family: Pret
 .home .lang { position: absolute; z-index: 60; top: 1.2%; right: 2.5%; color: #ef0; font: 16px/1.5 var(--font); }
 @media (max-width: 700px) {
   /* phones: the menu is one line; its letters follow the width of the screen. --menu: length of the line in em, spaces included */
-  .site-head { --menu: 33.4; }
+  .site-head { --menu: 29.0; }
   html[data-lang="ko"] .site-head { --menu: 26; }
-  html[data-lang="de"] .site-head { --menu: 36.4; }
+  html[data-lang="de"] .site-head { --menu: 30.9; }
   .site-head nav { order: 1; flex: 0 0 100%; flex-wrap: nowrap; justify-content: space-between; gap: .35em; white-space: nowrap;
     font-size: min(1rem, calc((100vw - 2rem) / var(--menu))); max-width: calc(var(--menu) * 1rem); }
   .site-head nav a { padding: .5em 0; }
