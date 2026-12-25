@@ -228,6 +228,7 @@ body { background: var(--bg, #bee8f5); }
 .work .cap > span, .work .cap > b > span { background: #000; color: #fff; }
 :is(.p-2025-Hieeeeer, .p-2025-Screen-is-screening, .p-2025-Training, .p-2026-Now-are-you-sound-Asleep) { --mat: #fff; }
 .work .mat { margin: .15rem 0 0; font-size: 1rem; line-height: 1.3; font-style: italic; color: var(--mat, rgba(0,0,0,.85)); }
+.work .note { background: #000; color: #fff; white-space: nowrap; font-size: min(1em, calc((100vw - 2.5rem) / 29)); } /* one line; narrow phones make the letters smaller */
 .work .embed { margin-bottom: 0; } /* the title sits directly under a video, as under a picture */
 @media (max-width: 700px) {
   .work h1.cap { font-size: .875rem; }
