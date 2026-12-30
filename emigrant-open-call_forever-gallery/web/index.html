@@ -6,15 +6,15 @@
 <style>
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#fff;color:#0240ff;color-scheme:light;font:300 13px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+body{margin:0;background:#0240ff;color:#fff;color-scheme:dark;font:300 13px/1.4 'Helvetica Neue',Helvetica,Arial,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 main{flex:1;min-height:0;position:relative}
 canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
-canvas:focus-visible{outline:1px solid #0240ff;outline-offset:-4px}
+canvas:focus-visible{outline:1px solid #fff;outline-offset:-4px}
 footer{padding:0 24px 18px;display:flex;gap:14px}
 time{font-variant-numeric:tabular-nums}
 </style></head><body>
 <main><canvas id="c" tabindex="0" role="img" aria-label="Floor plan of a file box with seven hanging files, each marked with the date of a certificate. Empty frames mark when photographs were taken. A line shows the current time in Germany."></canvas></main>
-<footer><span>Now in Germany</span><time id="clock"></time></footer>
+<footer><time id="clock"></time></footer>
 <script>
 {
 const day=(y,m,d)=>Date.UTC(y,m-1,d)/864e5;
@@ -36,7 +36,7 @@ const base=new Date(Math.floor(now)*864e5);
 for(let y=2017;y<=base.getUTCFullYear();y++)for(let i=0;i<5;i++)add(day(y,base.getUTCMonth()+1,base.getUTCDate())+.3+rnd()*.65);
 // ------------------------------------------------------------
 const cv=document.getElementById('c'),clock=document.getElementById('clock'),g=cv.getContext('2d');
-const FF="'Helvetica Neue',Helvetica,Arial,sans-serif",K=a=>'rgba(2,64,255,'+a+')';
+const FF="'Helvetica Neue',Helvetica,Arial,sans-serif",K=a=>'rgba(255,255,255,'+a+')';
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 let W=0,H=0,wide=true,open=0,tick=0,hover=null,box;
 const weight=HOMES.map(h=>h.to-h.from),goal=()=>{const all=last.to-START;return HOMES.map(h=>open?(h.home===open?all*1.6:(h.to-h.from)*.4):(h.to-h.from))};
@@ -57,11 +57,11 @@ function label(h,a,b){const w=b-a,v=ymd(h.from).slice(0,h.ym?2:3);g.font='300 13
   else if(w>=14){g.save();g.translate(a+w/2,across(0)+7);g.rotate(-Math.PI/2);g.textAlign='right';g.textBaseline='middle';g.fillText(v.join('.'),0,0);g.restore()}
  }else if(w>=12)put(v.join('.'),w<24?a+w/2:a+13,across(0)+2,'left')}
 function draw(){
- const e=edges(),f=now%1;g.clearRect(0,0,W,H);g.font='300 13px '+FF;g.fillStyle=K(.8);
+ const e=edges(),f=now%1;g.clearRect(0,0,W,H);g.font='300 13px '+FF;g.fillStyle=K(1);
  // hours
- for(let h=0;h<=24;h+=6){g.strokeStyle=K(.16);g.lineWidth=.75;line(box.a,across(h/24),box.b,across(h/24));if(wide)put(two(h)+':00',box.a-16,across(h/24),'right');else if(h<24)put(two(h),box.a-20,across(h/24))}
+ for(let h=0;h<=24;h+=6){g.strokeStyle=K(.28);g.lineWidth=.75;line(box.a,across(h/24),box.b,across(h/24));if(wide)put(two(h)+':00',box.a-16,across(h/24),'right');else if(h<24)put(two(h),box.a-20,across(h/24))}
  // after a deregistration
- HOMES.forEach((h,i)=>{if(h.home)return;g.save();g.beginPath();wide?g.rect(e[i],box.p,e[i+1]-e[i],box.q-box.p):g.rect(box.p,e[i],box.q-box.p,e[i+1]-e[i]);g.clip();g.strokeStyle=K(.28);g.lineWidth=.6;const n=box.q-box.p;for(let k=e[i]-n;k<e[i+1];k+=9)line(k,box.p,k+n,box.q);g.restore()});
+ HOMES.forEach((h,i)=>{if(h.home)return;g.save();g.beginPath();wide?g.rect(e[i],box.p,e[i+1]-e[i],box.q-box.p):g.rect(box.p,e[i],box.q-box.p,e[i+1]-e[i]);g.clip();g.strokeStyle=K(.4);g.lineWidth=.6;const n=box.q-box.p;for(let k=e[i]-n;k<e[i+1];k+=9)line(k,box.p,k+n,box.q);g.restore()});
  // same day in every year
  const d0=new Date(Math.floor(now)*864e5),same=[];
  for(let y=2017;y<=d0.getUTCFullYear();y++){const t=day(y,d0.getUTCMonth()+1,d0.getUTCDate())+f;if(t>=START&&t<=last.to)same.push(t)}
@@ -70,14 +70,14 @@ function draw(){
  for(const p of PHOTOS){const i=HOMES.findIndex(h=>p.t>=h.from&&p.t<h.to),big=HOMES[i].home===open,s=big?1.9:1,a=along(p.t,e),b=across(p.t%1),x=wide?a:b,y=wide?b:a,w=(p.up?8:12)*s,h=(p.up?12:8)*s;
   p.x=x;p.y=y;const near=Math.abs(p.t%1-f)<1/48,today=same.some(t=>Math.floor(t)===Math.floor(p.t));
   if(near||p===hover){g.fillStyle=K(1);g.fillRect(x-w/2,y-h/2,w,h)}
-  g.strokeStyle=K(near||today?1:.42);g.lineWidth=today?1.3:.75;g.strokeRect(x-w/2,y-h/2,w,h)}
+  g.strokeStyle=K(near||today?1:.6);g.lineWidth=today?1.3:.75;g.strokeRect(x-w/2,y-h/2,w,h)}
  HOMES.forEach((h,i)=>label(h,e[i],e[i+1]));
  // now: the line crosses the box once a day
  g.strokeStyle=K(1);g.lineWidth=1;line(box.a,across(f),box.b,across(f));
  // box walls and hanging files with their hooks
  g.strokeStyle=K(1);g.lineWidth=1;for(const o of[0,5]){wide?g.strokeRect(box.a-o,box.p-o,box.b-box.a+2*o,box.q-box.p+2*o):g.strokeRect(box.p-o,box.a-o,box.q-box.p+2*o,box.b-box.a+2*o)}
  e.slice(1,-1).forEach(a=>{g.lineWidth=1.25;line(a,box.p-12,a,box.q+12);line(a,box.p-12,a+6,box.p-12);line(a,box.q+12,a+6,box.q+12)});
- if(hover){const s=ymd(hover.t).join('.')+'  '+hour(hover.t);g.font='300 13px '+FF;const tw=g.measureText(s).width+14,x=Math.min(W-tw-6,Math.max(6,hover.x+12)),y=Math.max(6,hover.y-32);g.fillStyle='#0240ff';g.fillRect(x,y,tw,23);g.fillStyle='#fff';g.textAlign='left';g.textBaseline='middle';g.fillText(s,x+7,y+12)}
+ if(hover){const s=ymd(hover.t).join('.')+'  '+hour(hover.t);g.font='300 13px '+FF;const tw=g.measureText(s).width+14,x=Math.min(W-tw-6,Math.max(6,hover.x+12)),y=Math.max(6,hover.y-32);g.fillStyle='#fff';g.fillRect(x,y,tw,23);g.fillStyle='#0240ff';g.textAlign='left';g.textBaseline='middle';g.fillText(s,x+7,y+12)}
  const s=ymd(now).join('.')+'  '+hour(now)+':'+two(Math.floor(now*86400%60+1e-4)%60);if(clock.textContent!==s)clock.textContent=s;
 }
 function step(ts){const dt=Math.min(100,ts-tick);tick=ts;now=berlin();const go=goal();go.forEach((v,i)=>weight[i]+=(v-weight[i])*(calm.matches?1:Math.min(1,dt/160)));draw();requestAnimationFrame(step)}
