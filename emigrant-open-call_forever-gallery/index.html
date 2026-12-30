@@ -15,8 +15,11 @@ body.p-file-box{background:#fff;--cw:100%;--pad:2rem}
 .p-file-box .work .mat{margin-bottom:3.5rem;word-break:keep-all;font-style:normal}
 .p-file-box .work h1.cap{font-style:italic}
 .p-file-box .work h1.cap+.mat{margin-bottom:1.6rem}
-.p-file-box .about{margin:0 0 3.5rem;font-size:clamp(15px,1.1vw + 9px,16px);line-height:1.375;letter-spacing:-.01em;word-break:keep-all}
+.p-file-box .about{margin:0 0 3.5rem;font-size:12px;line-height:1.375;letter-spacing:-.09em;word-break:keep-all}
 .p-file-box .about p{margin:0 0 .4em}
+.p-file-box .real{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.p-file-box .real img{display:block;width:100%;height:auto}
+@media(max-width:700px){.p-file-box .real{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="work-page p-file-box">
@@ -39,6 +42,12 @@ body.p-file-box{background:#fff;--cw:100%;--pad:2rem}
 <p class="mat">비어 있는 파일 안</p>
 <img alt="서로 다른 간격으로 파일 일곱 개가 걸린 박스와 옆에 놓인 뚜껑" src="/emigrant-open-call_forever-gallery/4.jpg?v=6" width="1800" height="1440">
 <p class="mat">증명서의 날짜 간격대로 걸린 파일 7개</p>
+<div class="real">
+<img alt="뚜껑을 덮은 흰 종이 파일 박스 실물" loading="lazy" src="/emigrant-open-call_forever-gallery/photo1.jpg" width="1080" height="1350">
+<img alt="파일 홀더가 걸린 박스 안쪽 실물" loading="lazy" src="/emigrant-open-call_forever-gallery/photo2.jpg" width="1080" height="1350">
+<img alt="펼친 빈 파일 홀더 실물" loading="lazy" src="/emigrant-open-call_forever-gallery/photo3.jpg" width="1080" height="1350">
+</div>
+<p class="mat">실제 파일 박스와 파일 홀더</p>
 </article>
 </main>
 <footer class="site-foot"><span>© Minang Cho</span><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></footer>
