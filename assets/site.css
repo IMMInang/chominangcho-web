@@ -288,3 +288,10 @@ html[data-lang="ko"] :is([data-l="ko"], [data-l="ko"] small) { font-family: Pret
   .home .lang { font-size: 12px; gap: 5px; right: 6px; top: .3%; }
   .home .lang button { padding: .7em .1em; }
 }
+
+/* two halves of one screen, side by side; stacked on a phone so the words stay readable */
+.work .gallery.grid.screenpair { grid-template-columns: 1000fr 920fr; gap: 1rem; }
+.work .gallery.grid.screenpair video { width: 100%; height: auto; display: block; }
+@media (max-width: 700px) {
+  .work .gallery.grid.screenpair { grid-template-columns: 1fr; gap: .75rem; }
+}
