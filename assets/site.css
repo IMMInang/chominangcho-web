@@ -338,8 +338,6 @@ html[data-lang="ko"] :is([data-l="ko"], [data-l="ko"] small) { font-family: Pret
   .work .gallery.grid.screenpair { grid-template-columns: 1fr; gap: .75rem; }
 }
 
-/* Public private blue: the webcam's view turns on the map, as on festungsbahn.panomax.com (about 94 s per turn) */
+/* Public private blue: recordings of the archived webcam pages, one full turn each, in a loop */
 .webcam-map { display: block; width: 34%; min-width: min(100%, 17rem); height: auto; margin: 1rem 0; }
-.webcam-map .beam { transform-origin: 268px 598px; animation: beam 94s linear infinite; }
-@keyframes beam { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .webcam-map .beam { animation: none; } }
+.work .pano .embed button { opacity: 0; } /* the recording plays by itself; a click still opens the real panorama */

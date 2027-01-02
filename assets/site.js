@@ -47,6 +47,12 @@ document.querySelectorAll('.embed').forEach(box => {
   });
 });
 
+// Silent loops play by themselves while they are on the screen, and stay still if the visitor prefers less motion
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const seen = new IntersectionObserver(list => list.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { rootMargin: '200px' });
+  document.querySelectorAll('video.loop').forEach(v => seen.observe(v));
+}
+
 // Archived panoramas: a time opens in the frame above instead of a new tab
 document.querySelectorAll('.pano').forEach(pano => {
   pano.querySelectorAll('.links a').forEach(a => a.addEventListener('click', e => {
