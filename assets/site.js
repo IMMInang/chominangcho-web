@@ -61,6 +61,24 @@ document.querySelectorAll('.pano').forEach(pano => {
   }));
 });
 
+// Cyberstone: the spaces between words are marked blue, a few are left out
+document.querySelectorAll('.blue-gaps .desc:not(.handout) div[data-l], .blue-gaps .prose [data-l]').forEach(box => {
+  const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  let n = 0;
+  nodes.forEach(node => {
+    if (!/\S\s+\S/.test(node.data)) return;
+    const parts = node.data.split(/(?<=\S)(\s+)(?=\S)/);
+    node.replaceWith(...parts.map((t, i) => {
+      if (i % 2 === 0 || n++ % 7 === 4) return t;
+      const gap = document.createElement('span');
+      gap.className = 'gap';
+      gap.textContent = ' ';
+      return gap;
+    }));
+  });
+});
+
 // Works with several versions: a menu shows one at a time, the one marked first in the page is the newest
 document.querySelectorAll('.version-tabs').forEach(tabs => {
   const all = [...document.querySelectorAll('.version')];

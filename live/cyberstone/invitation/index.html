@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invitation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.png" sizes="32x32" type="image/png" />
+  <!-- 기본 Open Graph 메타태그 -->
+  <meta property="og:title" content="Invitation" />
+  <meta property="og:description" content="I invite you to the exhibition 'Cyberstone'" />
+  <meta property="og:image" content="https://minang-cho.networked.work/project/Cyberstone/cyberstone-invitation/thumbnail.jpg" />
+  <meta property="og:url" content="https://minang-cho.networked.work/project/Cyberstone/cyberstone-invitation/" />
+  <meta property="og:type" content="website" />
+  
+  <!-- WhatsApp, Telegram 추가 대응 (추가로 Twitter 메타도 포함하면 더 좋습니다) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🔵Invitation🔵" />
+  <meta name="twitter:description" content="I invite you to the exhibition 'Cyberstone'" />
+  <meta name="twitter:image" content="https://minang-cho.networked.work/project/Cyberstone/cyberstone-invitation/thumbnail.jpg" />
+</head>
+<body>
+  <video id="introVideo" src="empty.mp4" autoplay muted playsinline></video>
+
+  <div class="background-text">
+    <!-- ✅ 글자 뒤에 배치될 배경 이미지 -->
+    <img src="favicon.png" alt="stone" id="stoneBg" class="stone-background">
+    
+    <p>
+      <span class="highlighted-text3">Exhibition Invitation</span><br>
+      Minang Cho, Cyber<a class="stone" >stone</a>,<br>
+      <span class="date">April 28 - May 30, 2025</span><br>
+      Die Vitrine<br>
+      <span class="highlighted-text">Kunsthalle Nürnberg
+      Lorenzer Str. 32
+      90402 Nürnberg</span><br>
+      <span class="highlighted-text2">I invite you to the exhibition 'Cyberstone' at Die Vitrine, Kunsthalle Nürnberg.</span>
+        <span class="highlighted-text4">&#x27A1;please drag the cyber and touch the stone.</span>
+      
+      
+    </p> 
+
+     <!-- ✅ 숨겨진 원본 텍스트 (읽기 전용, 타이핑에 사용됨) -->
+     <div id="additional-text-content" style="display: none;">
+      바다는 가로로 놓여있었다. 오른쪽에서 왼쪽으로 죽 길게 늘어져있었다.
+      The sea lay stretched out, a long line spanning from right to left.
+
+      나는 바다를 길다고 생각한다.
+      I think of the sea as long.
+
+      나는 길이의 깊이와 거리를 가늠할 수 없어 그냥 납작한 바다를 생각한다.
+      I cannot measure the length of its depth or distance, so I imagine a flattened sea.
+
+      파도는 서있는 나에게 앞으로 솨아아- 왔다가 뒤로 솨아아-돌아간다.
+      The waves—whooosh—rush toward me, then shhhhhh—recede, retreating.
+
+      그리고 바다는 납작하지 않다고 말한다.
+      And It says the sea is not flat.
+
+      나는 보이지않는 어느 저 뒤 먼 다른 발끝에서 와아아 너의 발 끝을 다시 전한다고 한다.
+      It tells I have traveled far just to relay  the edge of your toes.
+
+      그리고 앞으로 멀리멀리 깊은 것이 바다라고 소리낸다.
+      And then it utters aloud: what lies far, far ahead— that, too, is the deep.
+
+      파도는 가로 위에 버티던 산을 오독오독 바다를 태워 보낸다.
+      Waves gnaw away at the mountains once braced upon the sea's surface, burning the sea down as they go.<br>
+
+      산들은 돌으로 바다를 긁는다. 그래도 큰 파도는 그저 어르고 얼러 나에게로 밀어낸다.
+      The mountains, with stone, scrape the ocean,
+      yet the great waves coax and wheedle, pushing it all gently—toward me.
+
+      부딪혔다 굴렀다 깎았다 갉아냈다 깨졌다 긁었다.
+      strike, roll, shave, nibble, shatter, scour.
+
+      어제의 시간을 무겁게 오래 담아서, 가라앉은 채로 가벼워진 돌들은 파도로 나에게 밀려온다.
+      Heavy with time, they sank. Lightened by years, they come—rolled to my feet by the sea.
+
+      소리는 발 끝에 닿고 수많은 돌들으로 구른다.
+      Sound touches my toes, rolling with countless pebbles.
+     </div>
+
+    <!-- ✅ 출력되는 대상 (타이핑 애니메이션 적용됨) -->
+    <div id="additional-text"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

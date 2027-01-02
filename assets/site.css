@@ -267,8 +267,17 @@ body { background: var(--bg, #bee8f5); }
 .work .poem { margin: 0 0 2rem; line-height: 1.5; }
 .work .poem p { margin: 0 0 .5em; }
 .work .poem div[data-l] { text-align: left; hyphens: manual; }
-.work .invitation { width: min(100%, 26rem); }
-.work .invitation video { width: 100%; height: auto; display: block; }
+.work .invitations { display: flex; flex-wrap: wrap; gap: 1rem; }
+.work .invitation { flex: 1 1 18rem; max-width: 26rem; }
+.work .invitation video, .work .invitation iframe { width: 100%; height: auto; aspect-ratio: 720 / 1032; border: 0; display: block; background: #333; }
+/* the web interface runs inside the picture; phones and "reduce motion" keep the still picture */
+.work .live { position: relative; overflow: hidden; aspect-ratio: 2000 / 984; background: #333; }
+.work .live img { width: 100%; height: 100%; margin: 0; object-fit: cover; }
+.work .live iframe { position: absolute; top: 0; left: 0; width: 160%; height: 160%; border: 0; transform: scale(.625); transform-origin: 0 0; }
+@media (max-width: 700px), (prefers-reduced-motion: reduce) { .work .live iframe { display: none; } }
+/* spaces between words look like selected text, as in Cyberstone */
+.blue-gaps .gap { background: #394eeb; }
+.blue-gaps .desc [data-l] { text-align: left; hyphens: manual; }
 /* versions of an ongoing work: same look as the menu */
 .version-tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0 0 1rem; }
 .version-tabs button { padding: .35rem 0; border: 0; background: none; color: inherit; font: italic 1rem/1.3 var(--font); cursor: pointer; }

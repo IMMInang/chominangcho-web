@@ -1,0 +1,291 @@
+/*──────────────────────────────────────
+🎨 기본 설정: 배경, 폰트, 커서, 선택 차단
+──────────────────────────────────────*/
+body {
+  background-color: #333;
+  color: #fff;
+  font-family: 'Arimo', sans-serif;
+  font-size: 60px;
+  cursor: auto; /* none에서 auto로 변경 */
+}
+
+/* 전체 요소 선택 비허용 */
+/*body *:not(.stone) { user-select: none; }*/
+
+/* 텍스트 선택 스타일 */
+::selection,
+::-moz-selection {
+  background-color: transparent;
+  color: #e9e6e6;
+}
+
+/*──────────────────────────────────────
+🎥 비디오 배경
+──────────────────────────────────────*/
+#introVideo {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/*──────────────────────────────────────
+✒️ 타이핑 애니메이션 효과
+──────────────────────────────────────*/
+.char {
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+  will-change: opacity;
+}
+
+.char.visible {
+  opacity: 1;
+}
+.highlighted-text4 .char {
+  background-color: transparent; /* 기본은 투명 */
+  text-decoration: none; /* 밑줄 없음 */
+}
+
+/* 문자 하나가 visible될 때만 하이라이트 */
+.highlighted-text4 .char.visible {
+  text-decoration: underline;
+  color: #e9e6e6; /* 글자 색상 설정 */
+  padding: 0.05em 0.05em;
+}
+
+
+/* 기본 char (숨겨진 상태) */
+.highlighted-text3 .char {
+  background-color: transparent; /* 기본은 투명 */
+  text-decoration: none; /* 밑줄 없음 */
+}
+
+/* 문자 하나가 visible될 때만 하이라이트 */
+.highlighted-text3 .char.visible {
+  
+  color: #e9e6e6; /* 글자 색상 설정 */
+  padding: 0.05em 0.05em;
+}
+
+
+/*──────────────────────────────────────
+📜 텍스트 구조 및 강조
+──────────────────────────────────────*/
+.background-text {
+  position: relative;
+  z-index: 1;
+  background-color: #333;
+  color: #fff;
+  text-align: left;
+  will-change: transform;
+  padding-top: 40px;
+}
+
+
+.italic-text {
+  font-style: italic;
+}
+
+.highlighted-text,
+.highlighted-text2 {
+  display: inline-block;
+  vertical-align: baseline;
+  font-style: italic;
+}
+
+.highlighted-text {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.highlighted-text2 {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.highlighted-text3 {
+  display: inline-block;
+  font-size: 0.4em; 
+}
+
+.highlighted-text4 {
+  display: inline-block;
+  font-size: 15px;
+
+  margin-top:0.2em;
+}
+
+.highlighted-text2,
+.highlighted-text4 {
+  display: block; /* 각 span을 줄바꿈 처리 */
+  margin: 0;
+  line-height: 1.5; /* 기본보다 좁게 줄간격 */
+}
+
+.date {
+  font-size: clamp(20px, 8vw, 40px);
+  text-align: center;
+  line-height: 1.2;
+  margin: 0 auto;
+}
+
+/*──────────────────────────────────────
+🖼 stone 배경 이미지 페이드 효과
+──────────────────────────────────────*/
+.stone-background {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+  z-index: 0;
+  pointer-events: none;
+  width: 100vw;
+  height: 100vh;
+}
+
+.stone-background.visible {
+  opacity: 0.9;
+}
+
+/*──────────────────────────────────────
+🪨 stone 요소 스타일 및 인터랙션
+──────────────────────────────────────*/
+.stone {
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer !important;
+  transition: opacity 1s ease;
+  user-select: text !important;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 100;
+  visibility: hidden; /* 기본적으로 숨김 */
+
+}
+
+.stone-highlight {
+  background-color: rgba(40, 65, 255, 0.4); /* stone 글자만 파란 배경 */
+}
+
+/* 모바일 터치 가시성 개선 */
+@media (max-width: 768px) {
+  .stone {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    cursor: text !important; /* 커서를 text로 변경 */
+    transition: opacity 1s ease;
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    -ms-user-select: text !important;
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 100;
+
+    /* 추가: 선택 가능함을 명확히 표시하는 스타일 */
+    background-color: rgba(100, 100, 255, 0.1);
+    padding: 0 3px;
+    border-radius: 2px;
+    
+    /* 모바일에서의 가시성 개선 */
+    cursor: pointer !important;
+    -webkit-tap-highlight-color: rgba(100, 100, 255, 0.3) !important;
+    position: relative;
+    z-index: 100; /* 상위에 배치 */
+    
+  }
+  
+  /* 모바일 터치 친화적인 크기 */
+  @media (max-width: 768px) {
+    .stone {
+      padding: 0 5px;
+      margin: 0 2px;
+
+  }
+}
+}
+
+
+/*.stone.no-selection::selection,
+.stone.no-selection::-moz-selection {
+  background-color: transparent !important;
+  color: inherit !important;
+}*/
+
+/* 타이핑 완료 후 마스킹 효과 */
+.stone.masked {
+  mask-image: linear-gradient(to right, transparent 0%, black 50%, transparent 100%);
+  mask-size: 200% 100%;
+  mask-position: 100% 0%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 50%, transparent 100%);
+  -webkit-mask-size: 200% 100%;
+  -webkit-mask-position: 100% 0%;
+  animation: stone-fade 2s linear infinite;
+}
+
+@keyframes stone-fade {
+  from {
+    mask-position: 100% 0;
+    -webkit-mask-position: 100% 0;
+  }
+  to {
+    mask-position: -100% 0;
+    -webkit-mask-position: -100% 0;
+  }
+}
+
+/* 터치 장치에서의 선택 보조 스타일 */
+@media (pointer: coarse) {
+  .stone {
+    padding: 0 8px;
+    margin: 0 4px;
+    min-height: 1.5em;
+  }
+}
+
+/*──────────────────────────────────────
+➕ 추가 텍스트 영역 (stone 클릭 이후)
+──────────────────────────────────────*/
+#additional-text {
+  display: none;
+  margin-top: 1em;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+#additional-text p {
+  margin: 0;
+}
+
+#additional-text .char {
+  display: inline-block;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+#additional-text .char.visible {
+  opacity: 1;
+}
+
+#additional-text .english {
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+}
+
+#additional-text br {
+  content: "";
+  display: block;
+  margin-top: 0.5em;
+}
+
+#additional-text::selection {
+  background-color: rgba(100, 100, 255, 0.3);
+  color: white;
+}
