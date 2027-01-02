@@ -61,17 +61,19 @@ document.querySelectorAll('.pano').forEach(pano => {
   }));
 });
 
-// Back to the top, at the end of every long page
-const article = document.querySelector('main:not(.home) > article');
-if (article && document.documentElement.scrollHeight > innerHeight * 1.5) {
+// Back to the top, above the "Main page" link of every long page
+if (document.documentElement.scrollHeight > innerHeight * 1.5) document.querySelectorAll('main:not(.home) > article').forEach(article => {
   const up = document.createElement('button');
   up.type = 'button';
   up.className = 'to-top';
-  up.textContent = '↑';
+  up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V4M4 12l8-8 8 8"/></svg>Top';
   up.setAttribute('aria-label', 'Back to top');
   up.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-  article.append(up);
-}
+  // the link's own line: climb out of the inline tags around it
+  let home = [...article.querySelectorAll('a[href="/"]')].pop();
+  while (home && home.parentElement !== article && /^(A|B|I|EM|SPAN|SMALL|STRONG)$/.test(home.tagName) && !home.parentElement.querySelector('img, p, div')) home = home.parentElement;
+  home ? home.before(up) : article.append(up);
+});
 
 // Click a gallery image to see it large
 document.querySelectorAll('.gallery img').forEach(img => {

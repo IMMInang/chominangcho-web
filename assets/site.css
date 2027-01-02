@@ -266,8 +266,10 @@ body { background: var(--bg, #bee8f5); }
 .work .desc div[data-l] { font-size: 1em; }
 .work .pano .embed { aspect-ratio: 3 / 2; }
 @media (max-width: 700px) { .work .pano .embed { aspect-ratio: 3 / 4; } }
-.to-top { display: block; margin: 1rem 0 0 auto; padding: .2em .4em; border: 0; background: none; cursor: pointer;
-  font: 400 1.75rem/1 Helvetica, Arial, sans-serif; color: var(--mat, #2351fc); }
+.to-top { display: flex; align-items: center; gap: .35em; width: max-content; margin: 0 0 1.25rem auto; padding: .5rem 0; border: 0; background: none; cursor: pointer;
+  font: italic 700 1rem/1 Helvetica, Arial, sans-serif; color: var(--mat, #2351fc); }
+.to-top svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 3.5; transition: transform .15s; }
+.to-top:hover svg { transform: translateY(-3px); }
 .work .links { font-size: 1rem; line-height: 1.5; }
 
 /* languages: blocks marked data-l show only in the chosen language (English without JavaScript) */
