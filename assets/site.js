@@ -176,7 +176,7 @@ const PHRASES = [
   ['dimensions variable, infinite duration', '가변 크기, 무한한 시간', 'Maße variabel, Dauer unendlich'],
   ['200 × 200 × 200 cm (main structure)', '200 × 200 × 200 cm(주 구조물)', '200 × 200 × 200 cm (Hauptstruktur)'],
   ['dimensions variable (printer and prints)', '가변 크기(프린터와 인쇄물)', 'Maße variabel (Drucker und Ausdrucke)'],
-  ['collected physical stones, fishing line, concrete, plaster, silicon, wall drawing.', '수집한 실제 돌, 낚싯줄, 콘크리트, 석고, 실리콘, 벽 드로잉.', 'gesammelte physische Steine, Angelschnur, Beton, Gips, Silikon, Wandzeichnung.'],
+  ['collected physical stones, fishing line, smartphone, tablet, concrete, plaster, silicone, poem drawn on paper', '수집한 실제 돌, 낚싯줄, 스마트폰, 태블릿, 콘크리트, 석고, 실리콘, 종이에 시 드로잉', 'gesammelte physische Steine, Angelschnur, Smartphone, Tablet, Beton, Gips, Silikon, Gedicht als Zeichnung auf Papier'],
   ['Time-based object, 60-min timer, 3D-printed statues, Acrylic', '시간 기반 오브제, 60분 타이머, 3D 프린트 조각상, 아크릴', 'Zeitbasiertes Objekt, 60-Minuten-Timer, 3D-gedruckte Figuren, Acryl'],
   ['Streaming six YouTube browsers, Chrome extension, horse and confetti animation,', '여섯 개의 유튜브 브라우저 스트리밍, 크롬 확장 프로그램, 말과 색종이 조각 애니메이션,', 'Streaming von sechs YouTube-Browsern, Chrome-Erweiterung, Pferde- und Konfetti-Animation,'],
   ['pencil drawing on drafting vellum, red fabric ribbon, Pipe', '제도용 벨럼지에 연필 드로잉, 빨간 천 리본, 파이프', 'Bleistiftzeichnung auf Transparentpapier, rotes Stoffband, Rohr'],
