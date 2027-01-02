@@ -61,8 +61,8 @@ document.querySelectorAll('.pano').forEach(pano => {
   }));
 });
 
-// Cyberstone: the spaces between words are marked blue, a few are left out
-document.querySelectorAll('.blue-gaps .desc:not(.handout) div[data-l], .blue-gaps .prose [data-l]').forEach(box => {
+// Cyberstone, poem: the spaces between words are marked blue, a few are left out
+document.querySelectorAll('.blue-gaps [data-l]').forEach(box => {
   const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), nodes = [];
   while (walk.nextNode()) nodes.push(walk.currentNode);
   let n = 0;
