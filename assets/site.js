@@ -47,6 +47,32 @@ document.querySelectorAll('.embed').forEach(box => {
   });
 });
 
+// Archived panoramas: a time opens in the frame above instead of a new tab
+document.querySelectorAll('.pano').forEach(pano => {
+  pano.querySelectorAll('.links a').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const box = pano.querySelector('.embed');
+    box.dataset.src = a.href;
+    const button = box.querySelector('button');
+    if (button) button.click(); else box.querySelector('iframe').src = a.href;
+    pano.querySelectorAll('.links a').forEach(b => b.style.fontWeight = b === a ? 'bold' : '');
+    box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }));
+});
+
+// Back to the top, at the end of every long page
+const article = document.querySelector('main:not(.home) > article');
+if (article && document.documentElement.scrollHeight > innerHeight * 1.5) {
+  const up = document.createElement('button');
+  up.type = 'button';
+  up.className = 'to-top';
+  up.textContent = '↑';
+  up.setAttribute('aria-label', 'Back to top');
+  up.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  article.append(up);
+}
+
 // Click a gallery image to see it large
 document.querySelectorAll('.gallery img').forEach(img => {
   img.addEventListener('click', () => {

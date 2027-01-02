@@ -264,6 +264,10 @@ body { background: var(--bg, #bee8f5); }
 /* description of a work on its own page, at the size of the other descriptions */
 .work .desc { font-size: 1rem; line-height: 1.3; }
 .work .desc div[data-l] { font-size: 1em; }
+.work .pano .embed { aspect-ratio: 3 / 2; }
+@media (max-width: 700px) { .work .pano .embed { aspect-ratio: 3 / 4; } }
+.to-top { display: block; margin: 1rem 0 0 auto; padding: .2em .4em; border: 0; background: none; cursor: pointer;
+  font: 400 1.75rem/1 Helvetica, Arial, sans-serif; color: var(--mat, #2351fc); }
 .work .links { font-size: 1rem; line-height: 1.5; }
 
 /* languages: blocks marked data-l show only in the chosen language (English without JavaScript) */
