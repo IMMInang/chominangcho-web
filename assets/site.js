@@ -61,6 +61,17 @@ document.querySelectorAll('.pano').forEach(pano => {
   }));
 });
 
+// Works with several versions: a menu shows one at a time, the one marked first in the page is the newest
+document.querySelectorAll('.version-tabs').forEach(tabs => {
+  const all = [...document.querySelectorAll('.version')];
+  const show = v => {
+    all.forEach(s => s.hidden = s.dataset.v !== v);
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
+  show(all[0].dataset.v);
+});
+
 // Back to the top, above the "Main page" link of every long page
 if (document.documentElement.scrollHeight > innerHeight * 1.5) document.querySelectorAll('main:not(.home) > article').forEach(article => {
   const up = document.createElement('button');
@@ -137,6 +148,9 @@ const PHRASES = [
   ['Interactive Installation, PVC curtain, metal pipes, Acrylic tubes, Concrete, eyelets, steel wire, bolt and nuts, projector, Touchscreen, Computing device, LLaMA language model, emotion words collected from the web, collected document fragments, printer, Tracing paper.', '인터랙티브 설치, PVC 커튼, 금속 파이프, 아크릴 튜브, 콘크리트, 아일릿, 강철 와이어, 볼트와 너트, 프로젝터, 터치스크린, 컴퓨터 장치, LLaMA 언어 모델, 웹에서 수집한 감정 단어, 수집한 문서 조각, 프린터, 트레이싱지.', 'Interaktive Installation, PVC-Vorhang, Metallrohre, Acrylröhren, Beton, Ösen, Stahldraht, Schrauben und Muttern, Projektor, Touchscreen, Computer, LLaMA-Sprachmodell, aus dem Netz gesammelte Emotionswörter, gesammelte Dokumentfragmente, Drucker, Transparentpapier.'],
   ['web interface, LLM-generated text, AI-generated video (prompted by personal records),', '웹 인터페이스, LLM 생성 텍스트, AI 생성 영상(개인 기록을 프롬프트로 사용),', 'Web-Interface, LLM-generierter Text, KI-generiertes Video (aus persönlichen Aufzeichnungen generiert),'],
   [', 2025-present', ', 2025–현재', ', 2025–heute'],
+  ['About', '프로젝트 소개', 'Über das Projekt'],
+  ['Version 1', '버전 1', 'Version 1'],
+  ['Version 2', '버전 2', 'Version 2'],
   ['Version 1, 2025', '버전 1, 2025', 'Version 1, 2025'],
   ['Version 2, 2026', '버전 2, 2026', 'Version 2, 2026'],
   ['web interface, LLM-generated text, AI-generated video (generated from personal records),', '웹 인터페이스, LLM 생성 텍스트, AI 생성 영상(개인 기록으로 생성),', 'Web-Interface, LLM-generierter Text, KI-generiertes Video (aus persönlichen Aufzeichnungen generiert),'],
