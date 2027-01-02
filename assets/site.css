@@ -264,6 +264,11 @@ body { background: var(--bg, #bee8f5); }
 /* description of a work on its own page, at the size of the other descriptions */
 .work .desc { font-size: 1rem; line-height: 1.3; }
 .work .desc div[data-l] { font-size: 1em; }
+.work .poem { margin: 0 0 2rem; line-height: 1.5; }
+.work .poem p { margin: 0 0 .5em; }
+.work .poem div[data-l] { text-align: left; hyphens: manual; }
+.work .invitation { width: min(100%, 26rem); }
+.work .invitation video { width: 100%; height: auto; display: block; }
 /* versions of an ongoing work: same look as the menu */
 .version-tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0 0 1rem; }
 .version-tabs button { padding: .35rem 0; border: 0; background: none; color: inherit; font: italic 1rem/1.3 var(--font); cursor: pointer; }
